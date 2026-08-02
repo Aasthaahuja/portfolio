@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aastha Ahuja — Full-Stack &amp; AI Agent Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-alt: #0f131c;
+    --surface: #151b27;
+    --surface-hover: #1a2130;
+    --border: #262d3d;
+    --border-bright: #3a4358;
+    --text: #e8e6e1;
+    --text-dim: #8b93a7;
+    --text-faint: #545e75;
+    --amber: #e8a33d;
+    --amber-dim: #8a6529;
+    --teal: #3ddbd9;
+    --teal-dim: #1e6e6c;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-padding-top: 64px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(232,163,61,0.06), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(61,219,217,0.05), transparent 35%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  /* ---------- Tab bar nav ---------- */
+  .tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tabbar::-webkit-scrollbar { height: 3px; }
+  .tabbar::-webkit-scrollbar-thumb { background: var(--border-bright); }
+
+  .tab {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    padding: 12px 18px;
+    white-space: nowrap;
+    border-right: 1px solid var(--border);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab::before {
+    content: '●';
+    font-size: 0.55rem;
+    color: var(--text-faint);
+    transition: color 0.15s ease;
+  }
+  .tab:hover { color: var(--text-dim); background: var(--surface); }
+  .tab.active {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+    background: var(--surface);
+  }
+  .tab.active::before { color: var(--amber); }
+
+  section { padding: 96px 24px 40px; max-width: 980px; margin: 0 auto; scroll-margin-top: 50px; }
+  section:first-of-type { padding-top: 64px; }
+
+  .file-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .file-label::before { content: '// '; color: var(--border-bright); }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+
+  /* ---------- Hero / terminal ---------- */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 64px;
+  }
+
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+
+  .terminal-chrome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.red { background: #e5534b; }
+  .dot.yellow { background: #e3b341; }
+  .dot.green { background: #3fb950; }
+  .terminal-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    margin-left: 8px;
+  }
+
+  .terminal-body {
+    padding: 28px 26px 32px;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    min-height: 260px;
+  }
+  .terminal-line { margin-bottom: 6px; white-space: pre-wrap; }
+  .prompt { color: var(--teal); }
+  .out { color: var(--text-dim); }
+  .out-highlight { color: var(--text); font-weight: 500; }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.05em;
+    background: var(--amber);
+    vertical-align: text-bottom;
+    animation: blink 1s step-start infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 11px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border-bright);
+    transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--amber); color: var(--bg); border-color: var(--amber); font-weight: 600; }
+  .btn-primary:hover { background: #f0b458; }
+  .btn-ghost { color: var(--text-dim); }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ---------- About ---------- */
+  .about-text {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    max-width: 680px;
+    margin-bottom: 28px;
+  }
+  .about-text strong { color: var(--text); font-weight: 600; }
+  .stat-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .stat { min-width: 120px; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    margin-top: 2px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { border-color: var(--amber-dim); color: var(--text); }
+
+  /* ---------- Projects ---------- */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+  .project-file {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .project-desc {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    flex-grow: 1;
+    margin-bottom: 16px;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--teal);
+    background: rgba(61,219,217,0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--amber);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ---------- Achievements ---------- */
+  .log-list { font-family: var(--font-mono); font-size: 0.9rem; }
+  .log-line {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .log-line:last-child { border-bottom: none; }
+  .log-tag {
+    color: var(--amber);
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    width: 78px;
+  }
+  .log-text { color: var(--text-dim); }
+  .log-text strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Roles ---------- */
+  .role {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .role:last-child { border-bottom: none; }
+  .role-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .role-title { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+  .role-org { color: var(--teal); font-family: var(--font-mono); font-size: 0.82rem; }
+  .role-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); }
+  .role-desc { color: var(--text-dim); font-size: 0.92rem; max-width: 620px; }
+
+  /* ---------- Contact ---------- */
+  .contact-links { display: flex; flex-direction: column; gap: 4px; }
+  .contact-link {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dim);
+    transition: color 0.15s ease, padding-left 0.15s ease;
+  }
+  .contact-link:hover { color: var(--amber); padding-left: 8px; }
+  .contact-link .arrow { color: var(--text-faint); }
+  .contact-link:hover .arrow { color: var(--amber); }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 72px 18px 30px; }
+    .stat-row { gap: 22px; }
+    .terminal-body { font-size: 0.8rem; padding: 22px 18px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="tabbar" id="tabbar">
+  <div class="tab active" data-target="hero">agent_init.sh</div>
+  <div class="tab" data-target="about">about.md</div>
+  <div class="tab" data-target="skills">skills.json</div>
+  <div class="tab" data-target="projects">projects/</div>
+  <div class="tab" data-target="achievements">achievements.log</div>
+  <div class="tab" data-target="roles">roles.yaml</div>
+  <div class="tab" data-target="contact">contact.sh</div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="terminal">
+    <div class="terminal-chrome">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <div class="terminal-title">zsh — agent_init.sh</div>
+    </div>
+    <div class="terminal-body" id="terminalBody"></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="file-label">about.md</div>
+  <h2>About</h2>
+  <p class="about-text">
+    I'm a <strong>Computer Science Engineering</strong> student at KIIT (CGPA 8.50), building full-stack
+    products powered by LLMs and agentic workflows. I've shipped a shopping assistant that reasons over
+    live product catalogs, an interview-prep platform that generates and scores mock sessions, and a
+    real-time chat app handling concurrent users — wiring <strong>FastAPI</strong>, <strong>React</strong>,
+    and LLM APIs like <strong>Llama 3.3</strong> and <strong>Gemini</strong> into systems that actually run,
+    not just demos.
+  </p>
+  <p class="about-text">
+    Outside of building, I compete. I've solved 250+ DSA problems in C++ and placed 1st at Kodethon 2.0
+    among 100+ participants — the same rigor that goes into shipping code goes into solving it fast.
+  </p>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-num">8.50</div><div class="stat-label">CGPA / CSE</div></div>
+    <div class="stat"><div class="stat-num">250+</div><div class="stat-label">DSA PROBLEMS SOLVED</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">NATIONAL HACKATHONS</div></div>
+    <div class="stat"><div class="stat-num">#1</div><div class="stat-label">KODETHON 2.0</div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="file-label">skills.json</div>
+  <h2>Skills</h2>
+
+  <div class="skill-group">
+    <div class="skill-group-title">LANGUAGES</div>
+    <div class="chip-row">
+      <span class="chip">C++</span><span class="chip">Python</span><span class="chip">Java</span>
+      <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">FRONTEND</div>
+    <div class="chip-row">
+      <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">BACKEND &amp; APIS</div>
+    <div class="chip-row">
+      <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Node.js / Express</span>
+      <span class="chip">REST APIs</span><span class="chip">GraphQL</span><span class="chip">Socket.IO</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">DATABASES</div>
+    <div class="chip-row">
+      <span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span>
+      <span class="chip">Schema Design</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">AI / LLM</div>
+    <div class="chip-row">
+      <span class="chip">Llama 3.3</span><span class="chip">Gemini</span><span class="chip">Groq</span>
+      <span class="chip">RAG</span><span class="chip">Agentic Workflows</span><span class="chip">Prompt Engineering</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-group-title">CORE CS &amp; TOOLS</div>
+    <div class="chip-row">
+      <span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">DBMS</span>
+      <span class="chip">Operating Systems</span><span class="chip">Computer Networks</span>
+      <span class="chip">Git / GitHub</span><span class="chip">Postman</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="file-label">projects/</div>
+  <h2>Projects</h2>
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-file">ai_shopping_agent.py</div>
+      <div class="project-name">AI Shopping Agent</div>
+      <div class="project-desc">
+        Full-stack shopping assistant with a FastAPI backend and React frontend. Integrates Shopify
+        Storefront GraphQL to process 500+ products in real time, chaining LLM reasoning (Llama 3.3 via
+        Groq) with tool execution for personalized, budget-aware recommendations.
+      </div>
+      <div class="project-tags">
+        <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">GraphQL</span><span class="tag">MongoDB</span>
+      </div>
+      <a href="https://github.com/Aasthaahuja" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-file">interview_copilot.py</div>
+      <div class="project-name">AI Interview Copilot</div>
+      <div class="project-desc">
+        Full-stack interview-prep platform generating role-specific questions via the Gemini API, with
+        MongoDB-backed performance analytics tracked across 50+ mock interview sessions.
+      </div>
+      <div class="project-tags">
+        <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">MongoDB</span><span class="tag">Gemini</span>
+      </div>
+      <a href="https://github.com/Aasthaahuja" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-file">swifttalk.js</div>
+      <div class="project-name">SwiftTalk</div>
+      <div class="project-desc">
+        Real-time chat application with Socket.IO-based bidirectional messaging, authentication, and
+        persistent history, supporting 100+ concurrent user interactions on a responsive React frontend.
+      </div>
+      <div class="project-tags">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Socket.IO</span><span class="tag">MongoDB</span>
+      </div>
+      <a href="https://github.com/Aasthaahuja" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-file">student_perf.ipynb</div>
+      <div class="project-name">Student Performance Prediction</div>
+      <div class="project-desc">
+        ML pipeline comparing Linear Regression, Random Forest, and Decision Tree models. Improved
+        prediction accuracy from 70% to 85% through feature engineering and preprocessing.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span>
+      </div>
+      <a href="https://github.com/Aasthaahuja" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="file-label">achievements.log</div>
+  <h2>Achievements</h2>
+  <div class="log-list">
+    <div class="log-line">
+      <div class="log-tag">[RANK]</div>
+      <div class="log-text"><strong>1st Place</strong> — Kodethon 2.0, HackerRank Coding Competition, KIIT (2025), ranked 1st among 100+ participants</div>
+    </div>
+    <div class="log-line">
+      <div class="log-tag">[DSA]</div>
+      <div class="log-text"><strong>250+ problems solved</strong> in C++, focused on efficient algorithms and memory optimization</div>
+    </div>
+    <div class="log-line">
+      <div class="log-tag">[EVENT]</div>
+      <div class="log-text"><strong>5+ national hackathons</strong> — Amazon HackOn, Flipkart Grid, Kasparro Agentic Commerce Hackathon, building full-stack solutions under 48-hour constraints</div>
+    </div>
+    <div class="log-line">
+      <div class="log-tag">[CERT]</div>
+      <div class="log-text"><strong>IBM Data Science Professional Certificate</strong> — IBM / Coursera, 2026</div>
+    </div>
+    <div class="log-line">
+      <div class="log-tag">[CERT]</div>
+      <div class="log-text"><strong>AWS Data Engineering</strong> — Amazon Web Services, 2025</div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="file-label">roles.yaml</div>
+  <h2>Positions of Responsibility</h2>
+
+  <div class="role">
+    <div class="role-head">
+      <span class="role-title">Administrative Lead</span>
+      <span class="role-date">2025 — Present</span>
+    </div>
+    <div class="role-org">CyberVault, KIIT</div>
+    <p class="role-desc" style="margin-top:6px;">Led a team of 10 members, organizing recruitment and technical events for 200+ participants.</p>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <span class="role-title">Marketing Executive</span>
+      <span class="role-date">2024 — Present</span>
+    </div>
+    <div class="role-org">Kodessa, KIIT</div>
+    <p class="role-desc" style="margin-top:6px;">Promoted STEM initiatives reaching 500+ women participants through workshops.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="file-label">contact.sh</div>
+  <h2>Get In Touch</h2>
+  <div class="contact-links">
+    <a href="mailto:aasthaahuja1200@gmail.com" class="contact-link">Email <span class="arrow">↗</span></a>
+    <a href="https://www.linkedin.com/in/aastha-ahuja-024215307/" class="contact-link" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+    <a href="https://github.com/Aasthaahuja" class="contact-link" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    <a href="#" class="contact-link">LeetCode <span class="arrow">↗</span></a>
+  </div>
+</section>
+
+<footer>built by Aastha Ahuja — designed &amp; coded like every other project she ships</footer>
+
+<script>
+  // Terminal typing animation
+  const lines = [
+    { type: 'prompt', text: '$ whoami' },
+    { type: 'out-highlight', text: 'Aastha Ahuja — Full-Stack Developer & AI Agent Engineer' },
+    { type: 'blank' },
+    { type: 'prompt', text: '$ status' },
+    { type: 'out', text: 'Building agentic systems, shipping full-stack products,' },
+    { type: 'out', text: 'and solving 250+ DSA problems along the way.' },
+    { type: 'blank' },
+    { type: 'prompt', text: '$ location' },
+    { type: 'out', text: 'KIIT, India — B.Tech CSE, class of 2027' },
+  ];
+
+  const body = document.getElementById('terminalBody');
+  let li = 0;
+
+  function typeLine(lineObj, el, cb) {
+    if (lineObj.type === 'blank') { el.innerHTML = '&nbsp;'; cb(); return; }
+    const prefix = lineObj.type === 'prompt' ? '<span class="prompt"></span>' : '';
+    let i = 0;
+    const speed = lineObj.type === 'prompt' ? 35 : 12;
+    function step() {
+      el.innerHTML = lineObj.text.slice(0, i);
+      if (lineObj.type === 'out-highlight') el.className = 'terminal-line out-highlight';
+      if (lineObj.type === 'prompt') el.className = 'terminal-line prompt';
+      if (lineObj.type === 'out') el.className = 'terminal-line out';
+      i++;
+      if (i <= lineObj.text.length) {
+        setTimeout(step, speed);
+      } else { cb(); }
+    }
+    step();
+  }
+
+  function next() {
+    if (li >= lines.length) {
+      const cursorLine = document.createElement('div');
+      cursorLine.className = 'terminal-line';
+      cursorLine.innerHTML = '<span class="prompt">$ </span><span class="cursor"></span>';
+      body.appendChild(cursorLine);
+      return;
+    }
+    const el = document.createElement('div');
+    el.className = 'terminal-line';
+    body.appendChild(el);
+    typeLine(lines[li], el, () => { li++; setTimeout(next, lines[li-1].type === 'blank' ? 80 : 200); });
+  }
+  next();
+
+  // Tab bar active state on scroll
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('section[id]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.getElementById(tab.dataset.target).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tabs.forEach(t => t.classList.remove('active'));
+        const activeTab = document.querySelector(`.tab[data-target="${entry.target.id}"]`);
+        if (activeTab) activeTab.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
